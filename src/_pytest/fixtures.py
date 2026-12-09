@@ -1,4 +1,5 @@
 # mypy: allow-untyped-defs
+# 픽스처 정의와 요청의 수명 주기를 관리하는 모듈입니다.
 from __future__ import annotations
 
 import abc

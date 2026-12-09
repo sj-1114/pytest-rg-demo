@@ -1,4 +1,5 @@
 # mypy: allow-untyped-defs
+# 명령행 옵션과 설정 파일 처리가 연결되는 모듈입니다.
 """Command line options, config-file and conftest.py processing."""
 
 from __future__ import annotations
