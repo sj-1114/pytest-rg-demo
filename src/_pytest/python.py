@@ -1,4 +1,5 @@
 # mypy: allow-untyped-defs
+# 테스트 함수의 수집과 실행 단계가 연결되는 모듈입니다.
 """Python test discovery, setup and run of test functions."""
 
 from __future__ import annotations
