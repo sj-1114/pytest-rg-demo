@@ -2193,6 +2193,7 @@ class Config:
                 raise AttributeError(name)
             return val
         except AttributeError as e:
+            # 명시적인 기본값은 옵션 누락에 따른 skip 처리보다 우선한다.
             if default is not NOTSET:
                 return default
             if skip:
