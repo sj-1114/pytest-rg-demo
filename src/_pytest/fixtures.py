@@ -699,6 +699,7 @@ class FixtureRequest(abc.ABC):
         # (using function parameters, autouse, etc).
 
         fixturedef = self._get_active_fixturedef(argname)
+        # 종료된 fixture는 캐시 값이 없을 수 있으므로 반환 전에 확인한다.
         assert fixturedef.cached_result is not None, (
             f'The fixture value for "{argname}" is not available.  '
             "This can happen when the fixture has already been torn down."

@@ -140,6 +140,7 @@ def pytest_addoption(parser: Parser) -> None:
 
 
 def pytest_generate_tests(metafunc: Metafunc) -> None:
+    # 각 마커의 인자와 옵션을 전달할 때 원본 parametrize 마커도 함께 넘긴다.
     for marker in metafunc.definition.iter_markers(name="parametrize"):
         metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
 
