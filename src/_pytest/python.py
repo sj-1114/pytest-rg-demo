@@ -228,7 +228,11 @@ def pytest_collect_file(file_path: Path, parent: nodes.Collector) -> Module | No
 
 
 def path_matches_patterns(path: Path, patterns: Iterable[str]) -> bool:
-    """Return whether path matches any of the patterns in the list of globs given."""
+    """파일 경로가 주어진 glob 패턴 중 하나와 일치하는지 확인한다.
+
+    빈 패턴 모음은 False를 반환한다. 일치하는 패턴을 찾으면 나머지 패턴을
+    평가하지 않으므로, 패턴을 생성하는 반복자도 사용할 수 있다.
+    """
     return any(fnmatch_ex(pattern, path) for pattern in patterns)
 
 
